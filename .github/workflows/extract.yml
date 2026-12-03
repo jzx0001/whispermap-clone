@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   extract:
@@ -22,7 +21,10 @@ jobs:
           fi
           rm -rf __MACOSX
           rm -f "WhisperMap-复刻版-GitHubActions.zip"
-          rm -f .github/workflows/extract.yml
+          echo "===== ios-build.yml content below ====="
+          cat .github/workflows/ios-build.yml
+          echo "===== ios-build.yml content above ====="
+          rm -f .github/workflows/ios-build.yml
           ls -la
       - name: Commit extracted files
         run: |
