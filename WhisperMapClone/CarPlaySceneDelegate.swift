@@ -169,7 +169,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             distanceRemaining: Measurement(value: route.distance, unit: .meters),
             timeRemaining: route.duration
         )
-        mapTemplate.updateTravelEstimates(estimates, forTrip: trip)
+        mapTemplate.updateEstimates(estimates, for: trip)
     }
 
     private func startCarPlayNavigation() {
