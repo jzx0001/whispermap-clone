@@ -150,7 +150,11 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         destinationItem.name = route.destination.name
         let summary = "最快路线"
         let detail = "约\(Format.duration(route.duration)) · \(Format.distance(route.distance))"
-        let choice = CPRouteChoice(summary: summary, additionalInformation: detail, selectionSummary: Format.duration(route.duration))
+        let choice = CPRouteChoice(
+            summaryVariants: [summary],
+            additionalInformationVariants: [detail],
+            selectionSummaryVariants: [Format.duration(route.duration)]
+        )
         let trip = CPTrip(origin: origin, destination: destinationItem, routeChoices: [choice])
         return (trip, choice)
     }
@@ -165,7 +169,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             distanceRemaining: Measurement(value: route.distance, unit: .meters),
             timeRemaining: route.duration
         )
-        mapTemplate.updateTravelEstimates(estimates, for: trip)
+        mapTemplate.updateTravelEstimates(estimates, forTrip: trip)
     }
 
     private func startCarPlayNavigation() {
@@ -216,7 +220,9 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             session.updateEstimates(estimates, for: first)
         }
         if let roadName = store.currentStep?.roadName, !roadName.isEmpty {
-            session.currentRoadNameVariants = [roadName]
+            if #available(iOS 17.4, *) {
+                session.currentRoadNameVariants = [roadName]
+            }
         }
     }
 
