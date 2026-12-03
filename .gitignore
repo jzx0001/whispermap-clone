@@ -1,0 +1,12 @@
+# Xcode build output
+build/
+DerivedData/
+*.xcuserdata/
+*.xccheckout
+
+# macOS
+.DS_Store
+
+# IPA output (built by GitHub Actions, downloaded as artifact)
+*.ipa
+Payload/
