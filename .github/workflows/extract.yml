@@ -16,9 +16,8 @@ jobs:
           unzip -o "WhisperMap-复刻版-GitHubActions.zip"
           rm -rf __MACOSX
           if [ -d whispermap-clone ]; then
-            shopt -s dotglob
-            mv whispermap-clone/* .
-            rmdir whispermap-clone
+            cp -a whispermap-clone/. .
+            rm -rf whispermap-clone
           fi
           rm -rf __MACOSX
           rm -f "WhisperMap-复刻版-GitHubActions.zip"
