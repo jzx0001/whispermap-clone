@@ -1,0 +1,38 @@
+name: Extract uploaded zip
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          unzip -o "WhisperMap-复刻版-原生CarPlay-GitHubActions-v3.zip"
+          rm -rf __MACOSX
+          ls -la
+          if [ -d whispermap-clone ]; then
+            rm -rf WhisperMapClone WhisperMapClone.xcodeproj
+            rm -f README.md .gitignore
+            cp -a whispermap-clone/. .
+            rm -rf whispermap-clone
+          fi
+          rm -rf __MACOSX
+          rm -f "WhisperMap-复刻版-原生CarPlay-GitHubActions-v3.zip"
+          echo "===== extracted files ====="
+          find . -type f -not -path './.git/*' | sort
+          echo "===== ios-build.yml content below ====="
+          cat .github/workflows/ios-build.yml
+          echo "===== ios-build.yml content above ====="
+          rm -f .github/workflows/ios-build.yml
+          ls -la
+      - name: Commit extracted files
+        run: |
+          git config user.name "jzx0001"
+          git config user.email "jzx0001@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Extract WhisperMap native CarPlay v3 project files" || echo "nothing to commit"
+          git push
